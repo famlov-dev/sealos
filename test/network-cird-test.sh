@@ -1,5 +1,6 @@
 #!/bin/bash
 # sh test.sh 1.15.4 pkgurl v3.1.0-alpha.3
+# test network, podcidr network interface --podcidr 10.63.0.0/10 --svccidr 11.96.0.0/12 --network calico
 
 echo "create 4 vms"
 aliyun ecs RunInstances --Amount 4 \
