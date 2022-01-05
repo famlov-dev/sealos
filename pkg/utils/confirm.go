@@ -18,36 +18,28 @@ package utils
 
 import (
 	"fmt"
-	"os"
 	"regexp"
 
-	"github.com/fanux/sealos/pkg/utils/logger"
+	"github.com/fanux/sealos/pkg/logger"
 )
 
-var YesRx = regexp.MustCompile("^(?i:y(?:es)?)$")
-
-// like y|yes|Y|YES return true
-func confirmResult(str string) bool {
-	return YesRx.MatchString(str)
-}
-
 //Confirm is send the prompt and get result
-func Confirm(prompt string) bool {
-	var (
-		inputStr string
-		err      error
-	)
-	_, err = fmt.Fprint(os.Stdout, prompt)
-	if err != nil {
-		logger.Error("fmt.Fprint err", err)
-		os.Exit(-1)
+func Confirm(prompt, cancel string) (bool, error) {
+	var yesRx = regexp.MustCompile("^(?:y(?:es)?)$")
+	var noRx = regexp.MustCompile("^(?:n(?:o)?)$")
+	var input string
+	for {
+		fmt.Printf("%s Yes [y/yes], No [n/no] : ", prompt)
+		_, err := fmt.Scanln(&input)
+		if err != nil {
+			return false, err
+		}
+		if yesRx.MatchString(input) {
+			return true, nil
+		}
+		if noRx.MatchString(input) {
+			logger.Info(cancel)
+			return false, nil
+		}
 	}
-
-	_, err = fmt.Scanf("%s", &inputStr)
-	if err != nil {
-		logger.Error("fmt.Scanf err", err)
-		os.Exit(-1)
-	}
-
-	return confirmResult(inputStr)
 }
