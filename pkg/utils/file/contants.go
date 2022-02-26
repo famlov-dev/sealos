@@ -15,5 +15,3 @@ limitations under the License.
 */
 
 package file
-
-const DefaultTmpDir = "/var/lib/sealyun/tmp"

@@ -39,8 +39,8 @@ type Patch struct {
 	Value runtime.Unknown `json:"value,omitempty"`
 }
 
-// KubeadmConfigSpec defines the desired state of Config
-type KubeadmConfigSpec struct {
+// KubeadmSpec defines the desired state of Config
+type KubeadmSpec struct {
 	InitConfig      []Patch `json:"initConfig,omitempty"`
 	ClusterConfig   []Patch `json:"clusterConfig,omitempty"`
 	KubeProxyConfig []Patch `json:"kubeProxyConfig,omitempty"`
@@ -51,20 +51,20 @@ type KubeadmConfigSpec struct {
 // +kubebuilder:object:root=true
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
-// KubeadmConfig is the Schema for the configs API
-type KubeadmConfig struct {
+// Kubeadm is the Schema for the configs API
+type Kubeadm struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 
-	Spec KubeadmConfigSpec `json:"spec,omitempty"`
+	Spec KubeadmSpec `json:"spec,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
-// KubeadmConfigList contains a list of Config
-type KubeadmConfigList struct {
+// KubeadmList contains a list of Config
+type KubeadmList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []KubeadmConfig `json:"items"`
+	Items           []Kubeadm `json:"items"`
 }
