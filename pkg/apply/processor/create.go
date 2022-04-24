@@ -44,15 +44,10 @@ type CreateProcessor struct {
 }
 
 func (c *CreateProcessor) Execute(cluster *v2.Cluster) error {
-	err := yaml.MarshalYamlToFile(contants.Clusterfile(cluster.Name), cluster)
-	if err != nil {
-		return err
-	}
 	pipLine, err := c.GetPipeLine()
 	if err != nil {
 		return err
 	}
-
 	for _, f := range pipLine {
 		if err = f(cluster); err != nil {
 			return err
@@ -93,7 +88,7 @@ func (c *CreateProcessor) CreateCluster(cluster *v2.Cluster) error {
 		return fmt.Errorf("failed to init runtime, %v", err)
 	}
 	c.Runtime = runTime
-	c.cManifestList, err = c.ClusterManager.Create(cluster.Name, cluster.Spec.Image...)
+	c.cManifestList, err = c.ClusterManager.Create(cluster.Name, 0, cluster.Spec.Image...)
 	return err
 }
 
@@ -116,7 +111,7 @@ func (c *CreateProcessor) MountRootfs(cluster *v2.Cluster) error {
 		return err
 	}
 
-	return fs.MountRootfs(cluster, hosts)
+	return fs.MountRootfs(cluster, hosts, true)
 }
 
 func (c *CreateProcessor) Init(cluster *v2.Cluster) error {
