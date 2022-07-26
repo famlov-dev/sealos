@@ -14,30 +14,21 @@
 
 package conf
 
-import "github.com/labring/sealos/pkg/utils/yaml"
+import (
+	"github.com/labring/sealos/pkg/auth/conf"
+	"github.com/labring/sealos/pkg/utils/yaml"
+)
 
-var GlobalConfig *Config
-var Namespace = "sealos"
+var GlobalConfig Config
 
 type Config struct {
-	Addr           string     `yaml:"addr"`
-	SSOType        string     `yaml:"ssoType"`
-	CallbackURL    string     `yaml:"callbackUrl"`
-	OAuthProviders []Provider `yaml:"oauthProviders"`
-	// Empty if in InCluster mode
-	Kubeconfig  string `yaml:"kubeconfig"`
-	SSOEndpoint string `yaml:"ssoEndpoint"`
-	CaCert      string `yaml:"caCert"`
-}
+	Addr string `yaml:"addr"`
 
-type Provider struct {
-	Type         string `yaml:"type"`
-	ClientID     string `yaml:"clientId"`
-	ClientSecret string `yaml:"clientSecret"`
+	conf.Config
 }
 
 func InitConfig(configPath string) error {
-	if err := yaml.UnmarshalYamlFromFile(configPath, GlobalConfig); err != nil {
+	if err := yaml.UnmarshalYamlFromFile(configPath, &GlobalConfig); err != nil {
 		return err
 	}
 	return nil
