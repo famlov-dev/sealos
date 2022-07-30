@@ -14,9 +14,11 @@
 
 # Use distroless as minimal base image to package the manager binary
 # Refer to https://github.com/GoogleContainerTools/distroless for more details
-FROM gcr.io/distroless/static:nonroot
+
+# FROM gcr.io/distroless/static:nonroot
+FROM scratch
 WORKDIR /
-COPY /workspace/service-auth .
+COPY /service-auth .
 USER 65532:65532
 
 ENTRYPOINT ["/service-auth", "-config", "/auth.yaml"]
