@@ -13,9 +13,13 @@ spec:
     listKind: UserGroupList
     plural: usergroups
     singular: usergroup
-  scope: Namespaced
+  scope: Cluster
   versions:
-  - name: v1
+  - additionalPrinterColumns:
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1
     schema:
       openAPIV3Schema:
         description: UserGroup is the Schema for the usergroups API
@@ -32,17 +36,26 @@ spec:
             type: string
           metadata:
             type: object
-          spec:
-            description: UserGroupSpec defines the desired state of UserGroup
+          roleRef:
+            description: RoleRef can only reference a ClusterRole in the global namespace.
+              If the RoleRef cannot be resolved, the Authorizer must return an error.
             properties:
-              foo:
-                description: Foo is an example field of UserGroup. Edit usergroup_types.go
-                  to remove/update
+              apiGroup:
+                description: APIGroup is the group for the resource being referenced
                 type: string
+              kind:
+                description: Kind is the type of resource being referenced
+                type: string
+              name:
+                description: Name is the name of resource being referenced
+                type: string
+            required:
+            - apiGroup
+            - kind
+            - name
             type: object
-          status:
-            description: UserGroupStatus defines the observed state of UserGroup
-            type: object
+        required:
+        - roleRef
         type: object
     served: true
     storage: true
