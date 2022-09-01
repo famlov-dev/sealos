@@ -1,3 +1,7 @@
+---
+sidebar_position: 2
+---
+
 # How to use sealos private registry
 
 ## How it works
