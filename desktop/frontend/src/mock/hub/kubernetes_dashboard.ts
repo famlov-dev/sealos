@@ -1,6 +1,5 @@
-import { ApplicationType, RunApplication, StartResp } from '../../interfaces/kubernetes';
 import * as k8s from '@kubernetes/client-node';
-import { UserInfo } from '../../interfaces/session';
+import { ApplicationType, RunApplication, StartResp } from 'interfaces/kubernetes';
 
 const KubernetesDashboardApplication: RunApplication = {
   name: 'Kubernetes Dashboard',
