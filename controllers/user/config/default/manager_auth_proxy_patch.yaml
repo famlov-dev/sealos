@@ -39,9 +39,10 @@ spec:
         - "--health-probe-bind-address=:8081"
         - "--metrics-bind-address=127.0.0.1:8080"
         - "--leader-elect"
+        envFrom:
+          - secretRef:
+              name: manager-secret
         env:
-          - name: CallbackURL
-            value: "{{ .PaymentCallbackURL }}"
           - name: NAMESPACE_NAME
             valueFrom:
               fieldRef:
