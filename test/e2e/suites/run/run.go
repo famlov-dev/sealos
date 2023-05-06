@@ -19,6 +19,6 @@ package run
 // Interface defines the interface for executing commands
 type Interface interface {
 	Run(images ...string) error
-	Verify(images ...string) error
+	Apply(file string) error
 	Reset() error
 }
