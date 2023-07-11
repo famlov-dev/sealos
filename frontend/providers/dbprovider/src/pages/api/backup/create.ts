@@ -3,18 +3,20 @@ import { ApiResp } from '@/services/kubernet';
 import { authSession } from '@/services/backend/auth';
 import { getK8s } from '@/services/backend/kubernetes';
 import { jsonRes } from '@/services/backend/response';
-import { json2Backup } from '@/utils/json2Yaml';
+import { json2ManualBackup } from '@/utils/json2Yaml';
+import { DBBackupPolicyNameMap, DBTypeEnum } from '@/constants/db';
 
 export type Props = {
   backupName: string;
   dbName: string;
   remark?: string;
+  dbType: `${DBTypeEnum}`;
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<ApiResp>) {
-  const { backupName, dbName, remark } = req.body as Props;
+  const { backupName, dbName, remark, dbType } = req.body as Props;
 
-  if (!dbName || !backupName) {
+  if (!dbName || !backupName || !dbType) {
     jsonRes(res, {
       code: 500,
       error: 'params error'
@@ -24,7 +26,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
   const group = 'dataprotection.kubeblocks.io';
   const version = 'v1alpha1';
-  const labelKey = 'app.kubernetes.io/instance';
   const plural = 'backuppolicies';
 
   try {
@@ -33,27 +34,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
     });
 
     // get backup backupolicies.dataprotection.kubeblocks.io
-    const { body } = (await k8sCustomObjects.listNamespacedCustomObject(
+    const { body } = (await k8sCustomObjects.getNamespacedCustomObject(
       group,
       version,
       namespace,
       plural,
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      `${labelKey}=${dbName}`
+      `${dbName}-${DBBackupPolicyNameMap[dbType]}-backup-policy`
     )) as { body: any };
 
-    const backupPolicyName = body?.items?.[0]?.metadata?.name;
+    const backupPolicyName = body?.metadata?.name;
 
     if (!backupPolicyName) {
       throw new Error('Cannot find backup policy');
     }
 
-    const backupCr = json2Backup({
+    const backupCr = json2ManualBackup({
       name: backupName,
-      dbName,
       backupPolicyName,
       remark
     });
