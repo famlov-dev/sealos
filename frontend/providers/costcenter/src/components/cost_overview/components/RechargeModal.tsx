@@ -20,7 +20,16 @@ import {
 } from '@chakra-ui/react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { QRCodeSVG } from 'qrcode.react';
-import { useCallback, useMemo, useState } from 'react';
+import {
+  forwardRef,
+  memo,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState
+} from 'react';
 import wechat_icon from '@/assert/ic_baseline-wechat.svg';
 import vector from '@/assert/Vector.svg';
 import { deFormatMoney, formatMoney } from '@/utils/format';
@@ -30,17 +39,34 @@ import { ApiResp } from '@/types/api';
 import { Pay, Payment } from '@/types/payment';
 import OuterLink from '@/components/outerLink';
 
-function useRecharge(props: {
-  onPaySuccess?: () => void;
-  onPayError?: () => void;
-  onCreatedSuccess?: () => void;
-  onCreatedError?: () => void;
-  onCancel?: () => void;
-}) {
-  const { t } = useTranslation();
-  const { isOpen, onOpen, onClose: _onClose } = useDisclosure();
+const RechargeModal = forwardRef(
+  (
+    props: {
+      onPaySuccess?: () => void;
+      onPayError?: () => void;
+      onCreatedSuccess?: () => void;
+      onCreatedError?: () => void;
+      onCancel?: () => void;
+      balance: number;
+    },
+    ref
+  ) => {
+    const balance = props.balance || 0;
+    const { t } = useTranslation();
+    const { isOpen, onOpen, onClose: _onClose } = useDisclosure();
+    useImperativeHandle(
+      ref,
+      () => ({
+        onOpen: () => {
+          onOpen();
+        },
+        onClose: () => {
+          onClose();
+        }
+      }),
+      []
+    );
 
-  const RechargeModal = ({ balance }: { balance: number }) => {
     const [step, setStep] = useState(1);
 
     // 整个流程跑通需要状态管理, 0 初始态， 1 创建支付单， 2 支付中, 3 支付成功
@@ -86,6 +112,8 @@ function useRecharge(props: {
       {
         refetchInterval: complete === 2 ? 1000 : false,
         enabled: complete === 2,
+        cacheTime: 0,
+        staleTime: 0,
         onSuccess(data) {
           setTimeout(() => {
             if (data?.data?.status === 'SUCCESS') {
@@ -140,6 +168,13 @@ function useRecharge(props: {
       },
       [isSuccess, ratios, steps]
     );
+
+    useEffect(() => {
+      if (steps && steps.length > 0) {
+        setAmount(steps[0]);
+      }
+    }, [steps]);
+
     const handleConfirm = () => {
       setComplete(1);
       createPaymentRes.mutate();
@@ -426,11 +461,9 @@ function useRecharge(props: {
         </ModalContent>
       </Modal>
     );
-  };
+  }
+);
 
-  return {
-    RechargeModal,
-    onOpen
-  };
-}
-export default useRecharge;
+RechargeModal.displayName = 'RechargeModal';
+
+export default RechargeModal;
