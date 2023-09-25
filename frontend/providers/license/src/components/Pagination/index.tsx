@@ -34,7 +34,7 @@ export default function Pagination({ totalItems, itemsPerPage, onPageChange }: P
   };
 
   return (
-    <Flex minW="370px" h="32px" ml="auto" align="center" mt="20px" justifyContent={'end'}>
+    <Flex minW="350px" pr="8px" h="32px" ml="auto" align="center" mt="20px" justifyContent={'end'}>
       <Text>Total:</Text>
       <Flex w="40px">{totalItems}</Flex>
       <Flex gap="8px" alignItems={'center'}>
