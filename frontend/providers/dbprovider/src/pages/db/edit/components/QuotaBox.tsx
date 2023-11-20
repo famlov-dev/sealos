@@ -35,7 +35,7 @@ const QuotaBox = () => {
     return userQuota
       .map((item) => ({
         ...item,
-        tip: `${t('Total')}: ${`${item.limit} ${sourceMap[item.type]?.unit}`}
+        tip: `${t('common.Total')}: ${`${item.limit} ${sourceMap[item.type]?.unit}`}
 ${t('common.Used')}: ${`${item.used} ${sourceMap[item.type]?.unit}`}
 ${t('common.Surplus')}: ${`${item.limit - item.used} ${sourceMap[item.type]?.unit}`}
 `,
