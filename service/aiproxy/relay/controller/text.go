@@ -46,7 +46,11 @@ func RelayTextHelper(c *gin.Context) *model.ErrorWithStatusCode {
 	// pre-consume balance
 	promptTokens := getPromptTokens(textRequest, meta.Mode)
 	meta.PromptTokens = promptTokens
-	ok, postGroupConsumer, err := preCheckGroupBalance(ctx, textRequest, promptTokens, price, meta)
+	ok, postGroupConsumer, err := preCheckGroupBalance(ctx, &PreCheckGroupBalanceReq{
+		PromptTokens: promptTokens,
+		MaxTokens:    textRequest.MaxTokens,
+		Price:        price,
+	}, meta)
 	if err != nil {
 		logger.Errorf(ctx, "get group (%s) balance failed: %s", meta.Group, err)
 		return openai.ErrorWrapper(
@@ -89,7 +93,7 @@ func RelayTextHelper(c *gin.Context) *model.ErrorWithStatusCode {
 	}
 
 	if isErrorHappened(meta, resp) {
-		err := RelayErrorHandler(resp)
+		err := RelayErrorHandler(resp, meta.Mode)
 		ConsumeWaitGroup.Add(1)
 		go postConsumeAmount(context.Background(),
 			&ConsumeWaitGroup,
