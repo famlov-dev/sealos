@@ -1,38 +1,35 @@
 
-# Welcome to the v5.1.0-rc3 release of Sealos!🎉🎉!
+# Welcome to the v5.1.0 release of Sealos!🎉🎉!
 
-<a name="v5.1.0-rc3"></a>
-## [v5.1.0-rc3](https://github.com/labring/sealos/compare/v5.1.0-rc2...v5.1.0-rc3) (2025-10-16)
+<a name="v5.1.0"></a>
+## [v5.1.0](https://github.com/labring/sealos/compare/v5.1.0-rc3...v5.1.0) (2025-11-03)
 
 ### Bug Fixes
 
-* **devbox:** some 403 error text adjust ([#6099](https://github.com/labring/sealos/issues/6099))
-* **alerts:** update ns alert ([#6098](https://github.com/labring/sealos/issues/6098))
-* **applaunchpad:** add null check for appName in domain verification handler ([#6094](https://github.com/labring/sealos/issues/6094))
-* **aiproxy:** correct internal backend URL in values.yaml ([#6081](https://github.com/labring/sealos/issues/6081))
-* **ci:** enhance tagpr workflow with version input validation and retry logic for image pulling ([#6086](https://github.com/labring/sealos/issues/6086))
-* **desktop:** prevent pod crash on SMS/email failures ([#6072](https://github.com/labring/sealos/issues/6072))
-* **costcenter:** billing detail display ([#6070](https://github.com/labring/sealos/issues/6070))
-* **devbox:** claude-code template shortcut bug ([#6069](https://github.com/labring/sealos/issues/6069))
-* **proxy:** update image registry to use dockerproxy.net ([#6065](https://github.com/labring/sealos/issues/6065))
+* **service:** fix launchpad metrics query logic. ([#6133](https://github.com/labring/sealos/issues/6133))
+* **costcenter:** add send note ([#6110](https://github.com/labring/sealos/issues/6110))
+* **template:** dev yaml render error ([#6059](https://github.com/labring/sealos/issues/6059))
+* **devbox:** add tooltip for truncated template title and description ([#6087](https://github.com/labring/sealos/issues/6087))
+* **account:** optimize resume with payment ([#6082](https://github.com/labring/sealos/issues/6082))
 
 ### Code Refactoring
 
-* **image-cri-shim:** remove registry.d support ([#6089](https://github.com/labring/sealos/issues/6089))
-* **kubepanel:** try remove kubepanel's metadata.managedFields. ([#6076](https://github.com/labring/sealos/issues/6076))
+* **desktop:** optimize workspace state stores ([#6102](https://github.com/labring/sealos/issues/6102))
 
 ### New Features
 
-* **image-cri-shim:** implement synchronization of image-cri-shim config from ConfigMap ([#6091](https://github.com/labring/sealos/issues/6091))
-* **release:** update release workflow to trigger on tag pushes ([#6093](https://github.com/labring/sealos/issues/6093))
-* **aiproxy-froent:** add swagger doc ([#6084](https://github.com/labring/sealos/issues/6084))
-* **check:** refactor kernel version check into separate script ([#6079](https://github.com/labring/sealos/issues/6079))
-* **image-cri-shim:** sync inline registries to registry.d ([#6075](https://github.com/labring/sealos/issues/6075))
-* **aiproxy:** add aiproxy chart build ([#6073](https://github.com/labring/sealos/issues/6073))
-* **applaunchpad:** optimize domain binding interaction ([#6071](https://github.com/labring/sealos/issues/6071))
-* **image-cri-shim:** Dynamic Configuration Reloading ([#6067](https://github.com/labring/sealos/issues/6067))
-* **launchpad:** add PVC monitor support and fix unified time axis rendering issue ([#6068](https://github.com/labring/sealos/issues/6068))
-* **service:** Add launchpad PVC query function and bug fix ([#6063](https://github.com/labring/sealos/issues/6063))
+* **dbprovider:** add disk full alert display for databases ([#6115](https://github.com/labring/sealos/issues/6115))
+* **desktop:** add banner for desktop notifications ([#6136](https://github.com/labring/sealos/issues/6136))
+* **dbprovider:** update logs ([#6127](https://github.com/labring/sealos/issues/6127))
+* **kubepanel:** init support edit ingress rules. ([#6126](https://github.com/labring/sealos/issues/6126))
+* **desktop:** can set alias for users in workspaces ([#6111](https://github.com/labring/sealos/issues/6111))
+* **account:** Add workspace subscription plan ([#6103](https://github.com/labring/sealos/issues/6103))
+* **job/init:** add default values for admin configuration in init-job deployment template ([#6117](https://github.com/labring/sealos/issues/6117))
+* **docs:** update usage guide for image-cri-shim binary service with English translations ([#6118](https://github.com/labring/sealos/issues/6118))
+* **desktop:** do not show modals if there's any auto opened app ([#6113](https://github.com/labring/sealos/issues/6113))
+* **service:** add zombie detoctor service ([#6104](https://github.com/labring/sealos/issues/6104))
+* **service:** add iamge monitor to watch pull image error and slow pull ([#6100](https://github.com/labring/sealos/issues/6100))
+* **desktop:** update appdock styling with solid background and enhanced shadows ([#6055](https://github.com/labring/sealos/issues/6055))
 
 See [the CHANGELOG](https://github.com/labring/sealos/blob/main/CHANGELOG/CHANGELOG.md) for more details.
 
