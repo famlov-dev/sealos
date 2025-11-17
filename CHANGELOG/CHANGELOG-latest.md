@@ -1,18 +1,18 @@
 
-# Welcome to the v5.1.1-rc1 release of Sealos!🎉🎉!
+# Welcome to the v5.1.1 release of Sealos!🎉🎉!
 
-<a name="v5.1.1-rc1"></a>
-## [v5.1.1-rc1](https://github.com/labring/sealos/compare/v5.1.0...v5.1.1-rc1) (2025-11-12)
+<a name="v5.1.1"></a>
+## [v5.1.1](https://github.com/labring/sealos/compare/v5.1.1-rc1...v5.1.1) (2025-11-17)
 
 ### Bug Fixes
 
-* **template:** allow template fallback to local cache when git fails ([#6155](https://github.com/labring/sealos/issues/6155))
+* **docker:** install uidmap and fuse-overlayfs in Dockerfiles ([#6195](https://github.com/labring/sealos/issues/6195)) ([#6199](https://github.com/labring/sealos/issues/6199))
+* **build:** enable static linking for Go binaries ([#6189](https://github.com/labring/sealos/issues/6189)) ([#6190](https://github.com/labring/sealos/issues/6190))
 
 ### New Features
 
-* **devbox:** add startup configmap synchronization and volume manage… ([#6175](https://github.com/labring/sealos/issues/6175))
-* **config:** add TRAFFIC_MONGO_URI to account manager configuration ([#6166](https://github.com/labring/sealos/issues/6166))
-* **template:** optimize template API with README cache and env control ([#6161](https://github.com/labring/sealos/issues/6161)) ([#6162](https://github.com/labring/sealos/issues/6162))
+* **vlogs:** cherry-pick from ([#6202](https://github.com/labring/sealos/issues/6202)) ([#6181](https://github.com/labring/sealos/issues/6181)) ([#6203](https://github.com/labring/sealos/issues/6203))
+* **configmap:** add AI_PROXY_BACKEND for dynamic proxy URL configuration ([#6194](https://github.com/labring/sealos/issues/6194)) ([#6198](https://github.com/labring/sealos/issues/6198))
 
 See [the CHANGELOG](https://github.com/labring/sealos/blob/main/CHANGELOG/CHANGELOG.md) for more details.
 
