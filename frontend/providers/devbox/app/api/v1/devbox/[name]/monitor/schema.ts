@@ -1,46 +1,64 @@
 import 'zod-openapi/extend';
 import { z } from 'zod';
 
-// Monitor data point schema
-export const MonitorDataPoint = z.object({
+export const MonitorQuerySchema = z
+  .object({
+    start: z
+      .string()
+      .optional()
+      .openapi({
+        description: 'Range starting timestamp (seconds since epoch)',
+        example: '1760506680'
+      }),
+    end: z
+      .string()
+      .optional()
+      .openapi({
+        description: 'Range ending timestamp (seconds since epoch)',
+        example: '1760510280'
+      }),
+    step: z
+      .string()
+      .optional()
+      .default('2m')
+      .openapi({
+        description: 'Sampling interval supported by VictoriaMetrics',
+        example: '2m'
+      })
+  })
+  .openapi({
+    description: 'Query parameters for fetching devbox monitor timeline data'
+  });
+
+export const MonitorDataPointSchema = z.object({
   timestamp: z.number().openapi({
     description: 'Unix timestamp in seconds',
     example: 1760510280
   }),
   readableTime: z.string().openapi({
-    description: 'Human-readable time format (YYYY/MM/DD HH:mm)',
+    description: 'Formatted timestamp in YYYY/MM/DD HH:mm',
     example: '2025/10/15 14:38'
   }),
   cpu: z.number().openapi({
-    description: 'CPU usage percentage',
+    description: 'CPU utilisation percentage',
     example: 1.08
   }),
   memory: z.number().openapi({
-    description: 'Memory usage percentage',
+    description: 'Memory utilisation percentage',
     example: 10.32
   })
-}).openapi({
-  title: 'Monitor Data Point',
-  description: 'Single data point containing resource usage metrics'
 });
 
-// Success response schema
-export const MonitorSuccessResponseSchema = z.array(MonitorDataPoint).openapi({
-  title: 'Monitor Success Response',
-  description: 'Array of monitor data points ordered by timestamp. Returns empty array if no data is available.',
-  example: [
-    {
-      timestamp: 1760510280,
-      readableTime: '2025/10/15 14:38',
-      cpu: 1.08,
-      memory: 10.32
-    },
-    {
-      timestamp: 1760510340,
-      readableTime: '2025/10/15 14:39',
-      cpu: 1.18,
-      memory: 10.37
-    }
-  ]
-});
+export const GetSuccessResponseSchema = z
+  .array(MonitorDataPointSchema)
+  .openapi({
+    description: 'Chronological sequence of devbox CPU and memory usage'
+  });
 
+export const MonitorSuccessResponseSchema = GetSuccessResponseSchema;
+
+export const ErrorResponseSchema = z.object({
+  code: z.number(),
+  message: z.string(),
+  error: z.any().optional()
+});
